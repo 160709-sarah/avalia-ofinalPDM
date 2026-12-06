@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Sobre - Diário de Viagens</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Diário de Viagens</h1>
+    <span id="status"></span>
+  </header>
+
+  <nav class="menu">
+    <a href="./index.html">Meu Diário</a>
+    <a href="./locais.html">Locais com GPS</a>
+    <a href="./sobre.html" class="ativo">Sobre o App</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h2>Sobre o Diário de Viagens</h2>
+      <p><strong>Objetivo:</strong> Permitir que viajantes registrem relatos, datas e coordenadas geográficas mesmo em locais sem sinal de internet.</p>
+      <br>
+      <p><strong>Público-alvo:</strong> Viajantes, turistas e mochileiros que precisam de um diário de bordo leve, instalável e resiliente à falta de conexão.</p>
+    </section>
+
+    <section class="card">
+      <h2>Como funciona o modo Offline?</h2>
+      <p>1. Todos os registros criados sem internet ficam salvos localmente no <strong>IndexedDB</strong> em uma fila de envio.</p>
+      <p>2. Assim que a conexão retorna, a fila é sincronizada automaticamente com o servidor e você recebe uma <strong>notificação</strong>.</p>
+      <p>3. Use o botão <em>"Instalar"</em> do navegador para adicionar o app na tela inicial do seu celular ou computador.</p>
+    </section>
+  </main>
+
+  <footer>Diário de Viagens PWA - PDM 2</footer>
+
+  <script src="./db.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./nativos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

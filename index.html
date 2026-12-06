@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Diário de Viagens</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Diário de Viagens</h1>
+    <span id="status"></span>
+  </header>
+
+  <nav class="menu">
+    <a href="./index.html" class="ativo">Meu Diário</a>
+    <a href="./locais.html">Locais com GPS</a>
+    <a href="./sobre.html">Sobre o App</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h2>Novo Registro</h2>
+      <form id="form-registro">
+        <input name="data" type="date" required>
+        <input name="localNome" placeholder="Nome do lugar (ex: Praia do Forte)" required>
+        <textarea name="relato" rows="3" placeholder="O que aconteceu nessa parada?" required></textarea>
+        
+        <div class="acoes-form">
+          <button type="button" id="btn-local" class="secundario">Usar minha localização</button>
+          <button type="submit">Salvar Registro</button>
+        </div>
+        <span id="aviso"></span>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="item-cabecalho">
+        <h2>Minhas Memórias</h2>
+        <button type="button" id="btn-notificar" class="secundario">Ativar notificações</button>
+      </div>
+      <div id="conteudo">
+        <p>Carregando registros...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Diário de Viagens PWA - PDM 2</footer>
+
+  <script src="./db.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./nativos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

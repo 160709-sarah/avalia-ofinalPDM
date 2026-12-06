@@ -1,0 +1,24 @@
+{
+  "registros": [
+    {
+      "id": 1,
+      "data": "2026-11-29",
+      "localNome": "Parque das Nações Indígenas",
+      "relato": "Passeio pelo parque e registro fotográfico",
+      "local": {
+        "lat": -20.4534,
+        "lon": -54.5772
+      }
+    },
+    {
+      "data": "1212-12-12",
+      "localNome": "praia do forte",
+      "relato": "fiz o projeto",
+      "local": {
+        "lat": -22.2560256,
+        "lon": -53.3430272
+      },
+      "id": 2
+    }
+  ]
+}

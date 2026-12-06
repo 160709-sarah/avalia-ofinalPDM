@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Locais com GPS - Diário de Viagens</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Diário de Viagens</h1>
+    <span id="status"></span>
+  </header>
+
+  <nav class="menu">
+    <a href="./index.html">Meu Diário</a>
+    <a href="./locais.html" class="ativo">Locais com GPS</a>
+    <a href="./sobre.html">Sobre o App</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h2>Mapa de Paradas Registradas</h2>
+      <p style="font-size: 14px; margin-bottom: 12px;">
+        Aqui aparecem apenas os registros salvos com coordenadas de GPS para consulta rápida no mapa.
+      </p>
+      <div id="lista-locais">
+        <p>Carregando locais...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Diário de Viagens PWA - PDM 2</footer>
+
+  <script src="./db.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./nativos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
