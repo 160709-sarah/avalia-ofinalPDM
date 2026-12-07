@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2e7d32">
+  <title>Buscar - Diário de Viagens</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Diário de Viagens</h1>
+    <span id="status"></span>
+  </header>
+
+  <nav class="menu">
+    <a href="./index.html">Meu Diário</a>
+    <a href="./locais.html">Locais com GPS</a>
+    <a href="./busca.html" class="ativo">Buscar</a>
+    <a href="./sobre.html">Sobre o App</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h2>Pesquisar Memórias</h2>
+      <input type="text" id="campo-busca" placeholder="Digite o nome do lugar, relato ou data (ex: 2026-12)...">
+    </section>
+
+    <section class="card">
+      <h2>Resultados</h2>
+      <div id="resultado-busca">
+        <p>Carregando registros...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Diário de Viagens PWA - PDM 2</footer>
+
+  <script src="./db.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./nativos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,9 +1,10 @@
-const CACHE_NAME = "diario-viagens-v2";
+const CACHE_NAME = "diario-viagens-v3";
 
 const SHELL = [
   "./",
   "./index.html",
   "./locais.html",
+  "./busca.html",
   "./sobre.html",
   "./offline.html",
   "./style.css",

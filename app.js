@@ -1,3 +1,4 @@
+// Registro do Service Worker
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("./sw.js")
@@ -9,6 +10,7 @@ if ("serviceWorker" in navigator) {
     });
 }
 
+// Status da conexão
 function atualizarStatus() {
   const status = document.querySelector("#status");
   if (!status) return;
@@ -26,6 +28,7 @@ window.addEventListener("online", atualizarStatus);
 window.addEventListener("offline", atualizarStatus);
 atualizarStatus();
 
+// Montando cada item
 function itemHTML(r) {
   if (r.pendente) {
     return `
@@ -59,9 +62,12 @@ function itemHTML(r) {
     </div>`;
 }
 
+// Exibindo na tela (index.html, locais.html e busca.html)
 function mostrar() {
   const main = document.querySelector("#conteudo");
   const listaLocais = document.querySelector("#lista-locais");
+  const resultadoBusca = document.querySelector("#resultado-busca");
+  const campoBusca = document.querySelector("#campo-busca");
 
   return Promise.all([listar("registros"), listar("fila")])
     .then(([lista, fila]) => {
@@ -94,6 +100,18 @@ function mostrar() {
               </div>`).join("")
           : "<p>Nenhum local com GPS registrado ainda.</p>";
       }
+
+      if (resultadoBusca) {
+        const termo = campoBusca ? campoBusca.value.toLowerCase() : "";
+        const filtrados = todos.filter(r =>
+          r.localNome.toLowerCase().includes(termo) ||
+          r.relato.toLowerCase().includes(termo) ||
+          r.data.includes(termo)
+        );
+        resultadoBusca.innerHTML = filtrados.length
+          ? filtrados.map(itemHTML).join("")
+          : "<p>Nenhum registro encontrado para essa busca.</p>";
+      }
     });
 }
 
@@ -110,6 +128,7 @@ function remover(id) {
     .then(() => sincronizar());
 }
 
+// Botões, formulário e busca
 let localAtual = null;
 
 const btnLocal = document.querySelector("#btn-local");
@@ -145,6 +164,11 @@ if (form) {
     aviso("");
     form.reset();
   });
+}
+
+const campoBusca = document.querySelector("#campo-busca");
+if (campoBusca) {
+  campoBusca.addEventListener("input", mostrar);
 }
 
 window.addEventListener("online", () => sincronizar());
